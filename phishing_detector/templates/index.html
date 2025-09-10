@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing URL Detector Demo</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        input[type="text"] { width: 400px; padding: 10px; }
+        button { padding: 10px 20px; margin-left: 10px; }
+        .result { margin-top: 30px; font-size: 24px; font-weight: bold; }
+        .safe { color: green; }
+        .phish { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Phishing URL Detector (Demo)</h1>
+    <form method="post">
+        <input type="text" name="url" placeholder="Enter URL here" required>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result {% if 'Safe' in prediction %}safe{% elif 'Phishing' in prediction %}phish{% endif %}">
+            {{ prediction }} <br> URL Checked: {{ url }}
+        </div>
+    {% endif %}
+</body>
+</html>
